@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TempEat | Online Food Ordering</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#home" aria-label="TempEat home">
+      <span class="brand-icon">T</span>
+      <span>TempEat</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#restaurants">Restaurants</a>
+      <a href="#checkout">Checkout</a>
+      <a href="#support">Support</a>
+    </nav>
+
+    <a class="cart-button" href="#checkout">
+      Cart <span id="cartCount">0</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Online food ordering platform</p>
+        <h1>Order meals, track checkout, and get support from a chatbot.</h1>
+        <p>
+          TempEat is a capstone-ready food ordering prototype with menu filtering,
+          cart management, promo discounts, restaurant partners, order tracking,
+          and customer support automation.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#menu">Browse Menu</a>
+          <button class="secondary-link" type="button" id="openChatHero">Open Chatbot</button>
+        </div>
+      </div>
+
+      <div class="order-preview" aria-label="Order preview">
+        <div class="preview-top">
+          <span>Live order</span>
+          <strong>24 min average</strong>
+        </div>
+        <div class="preview-card">
+          <span class="food-badge">Meal</span>
+          <div>
+            <h2>Hot Noodle Bowl</h2>
+            <p>Preparing now for delivery</p>
+          </div>
+          <strong>Rs. 850</strong>
+        </div>
+        <div class="progress-line">
+          <span></span>
+        </div>
+        <div class="steps">
+          <span>Placed</span>
+          <span>Preparing</span>
+          <span>Delivery</span>
+        </div>
+        <div class="preview-stats">
+          <div>
+            <strong>36</strong>
+            <span>Orders today</span>
+          </div>
+          <div>
+            <strong>4.8</strong>
+            <span>Avg rating</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools-panel" aria-label="Food search and filters">
+      <label class="search-box">
+        Search food
+        <input type="search" id="searchInput" placeholder="Search burger, rice, tea...">
+      </label>
+
+      <label>
+        Sort menu
+        <select id="sortMenu">
+          <option value="popular">Most popular</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </label>
+
+      <div class="filters">
+        <button class="filter active" type="button" data-filter="all">All</button>
+        <button class="filter" type="button" data-filter="meals">Meals</button>
+        <button class="filter" type="button" data-filter="snacks">Snacks</button>
+        <button class="filter" type="button" data-filter="drinks">Drinks</button>
+        <button class="filter" type="button" data-filter="healthy">Healthy</button>
+        <button class="filter" type="button" data-filter="desserts">Desserts</button>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading">
+        <p class="eyebrow">Popular menu</p>
+        <h2>Choose your meal</h2>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <article class="food-card" data-category="meals" data-name="Chicken Rice Bowl" data-price="799" data-popular="6">
+          <div class="food-image rice"></div>
+          <div class="food-info">
+            <span class="pill">Best seller</span>
+            <h3>Chicken Rice Bowl</h3>
+            <p>Grilled chicken, rice, vegetables, and house sauce.</p>
+            <div class="rating-row"><span>4.8 rating</span><span>22 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 799</strong>
+              <button type="button" class="add-btn" data-name="Chicken Rice Bowl" data-price="799">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="meals" data-name="Classic Burger Meal" data-price="950" data-popular="5">
+          <div class="food-image burger"></div>
+          <div class="food-info">
+            <span class="pill">Combo</span>
+            <h3>Classic Burger Meal</h3>
+            <p>Beef burger, fries, and a small drink.</p>
+            <div class="rating-row"><span>4.7 rating</span><span>25 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 950</strong>
+              <button type="button" class="add-btn" data-name="Classic Burger Meal" data-price="950">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="healthy" data-name="Garden Salad Box" data-price="625" data-popular="3">
+          <div class="food-image salad"></div>
+          <div class="food-info">
+            <span class="pill">Healthy</span>
+            <h3>Garden Salad Box</h3>
+            <p>Fresh greens, egg, corn, tomato, and light dressing.</p>
+            <div class="rating-row"><span>4.6 rating</span><span>18 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 625</strong>
+              <button type="button" class="add-btn" data-name="Garden Salad Box" data-price="625">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="snacks" data-name="Loaded Fries" data-price="475" data-popular="4">
+          <div class="food-image fries"></div>
+          <div class="food-info">
+            <span class="pill">Snack</span>
+            <h3>Loaded Fries</h3>
+            <p>Crispy fries with cheese, herbs, and garlic dip.</p>
+            <div class="rating-row"><span>4.5 rating</span><span>15 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 475</strong>
+              <button type="button" class="add-btn" data-name="Loaded Fries" data-price="475">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="drinks" data-name="Iced Lemon Tea" data-price="250" data-popular="2">
+          <div class="food-image tea"></div>
+          <div class="food-info">
+            <span class="pill">Drink</span>
+            <h3>Iced Lemon Tea</h3>
+            <p>Cold lemon tea with mint and fresh citrus flavor.</p>
+            <div class="rating-row"><span>4.4 rating</span><span>8 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 250</strong>
+              <button type="button" class="add-btn" data-name="Iced Lemon Tea" data-price="250">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="snacks" data-name="Veggie Wrap" data-price="540" data-popular="1">
+          <div class="food-image wrap"></div>
+          <div class="food-info">
+            <span class="pill">Quick bite</span>
+            <h3>Veggie Wrap</h3>
+            <p>Soft wrap with vegetables, cheese, and yogurt sauce.</p>
+            <div class="rating-row"><span>4.3 rating</span><span>16 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 540</strong>
+              <button type="button" class="add-btn" data-name="Veggie Wrap" data-price="540">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="meals" data-name="Spicy Biryani Plate" data-price="1050" data-popular="9">
+          <div class="food-image biryani"></div>
+          <div class="food-info">
+            <span class="pill">Chef special</span>
+            <h3>Spicy Biryani Plate</h3>
+            <p>Fragrant rice, spiced chicken, raita, and fresh salad.</p>
+            <div class="rating-row"><span>4.9 rating</span><span>28 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 1050</strong>
+              <button type="button" class="add-btn" data-name="Spicy Biryani Plate" data-price="1050">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="meals" data-name="Creamy Pasta Bowl" data-price="780" data-popular="8">
+          <div class="food-image pasta"></div>
+          <div class="food-info">
+            <span class="pill">Popular</span>
+            <h3>Creamy Pasta Bowl</h3>
+            <p>Penne pasta with creamy sauce, herbs, and grilled toppings.</p>
+            <div class="rating-row"><span>4.7 rating</span><span>24 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 780</strong>
+              <button type="button" class="add-btn" data-name="Creamy Pasta Bowl" data-price="780">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="meals" data-name="Tandoori Roll Combo" data-price="690" data-popular="7">
+          <div class="food-image tandoori"></div>
+          <div class="food-info">
+            <span class="pill">Combo</span>
+            <h3>Tandoori Roll Combo</h3>
+            <p>Tandoori roll served with fries and mint sauce.</p>
+            <div class="rating-row"><span>4.6 rating</span><span>20 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 690</strong>
+              <button type="button" class="add-btn" data-name="Tandoori Roll Combo" data-price="690">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="healthy" data-name="Protein Power Bowl" data-price="890" data-popular="6">
+          <div class="food-image protein"></div>
+          <div class="food-info">
+            <span class="pill">High protein</span>
+            <h3>Protein Power Bowl</h3>
+            <p>Grilled chicken, chickpeas, greens, rice, and yogurt sauce.</p>
+            <div class="rating-row"><span>4.8 rating</span><span>21 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 890</strong>
+              <button type="button" class="add-btn" data-name="Protein Power Bowl" data-price="890">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="snacks" data-name="Crispy Samosa Box" data-price="320" data-popular="5">
+          <div class="food-image samosa"></div>
+          <div class="food-info">
+            <span class="pill">Snack box</span>
+            <h3>Crispy Samosa Box</h3>
+            <p>Three crispy samosas with chutney and pickled onions.</p>
+            <div class="rating-row"><span>4.5 rating</span><span>12 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 320</strong>
+              <button type="button" class="add-btn" data-name="Crispy Samosa Box" data-price="320">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="drinks" data-name="Mango Smoothie" data-price="360" data-popular="4">
+          <div class="food-image smoothie"></div>
+          <div class="food-info">
+            <span class="pill">Chilled</span>
+            <h3>Mango Smoothie</h3>
+            <p>Fresh mango blended with yogurt and ice.</p>
+            <div class="rating-row"><span>4.6 rating</span><span>9 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 360</strong>
+              <button type="button" class="add-btn" data-name="Mango Smoothie" data-price="360">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="desserts" data-name="Chocolate Brownie" data-price="420" data-popular="3">
+          <div class="food-image brownie"></div>
+          <div class="food-info">
+            <span class="pill">Dessert</span>
+            <h3>Chocolate Brownie</h3>
+            <p>Warm brownie with chocolate drizzle and cream.</p>
+            <div class="rating-row"><span>4.7 rating</span><span>10 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 420</strong>
+              <button type="button" class="add-btn" data-name="Chocolate Brownie" data-price="420">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="food-card" data-category="desserts" data-name="Fruit Custard Cup" data-price="300" data-popular="2">
+          <div class="food-image custard"></div>
+          <div class="food-info">
+            <span class="pill">Sweet</span>
+            <h3>Fruit Custard Cup</h3>
+            <p>Cold custard with seasonal fruit and light cream.</p>
+            <div class="rating-row"><span>4.4 rating</span><span>8 min</span></div>
+            <div class="food-bottom">
+              <strong>Rs. 300</strong>
+              <button type="button" class="add-btn" data-name="Fruit Custard Cup" data-price="300">Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="restaurants-section" id="restaurants">
+      <div class="section-heading">
+        <p class="eyebrow">Restaurant partners</p>
+        <h2>Choose from active kitchens</h2>
+      </div>
+
+      <div class="restaurant-grid">
+        <article class="restaurant-card">
+          <span class="restaurant-logo">BK</span>
+          <div>
+            <h3>TempEat Kitchen</h3>
+            <p>Rice meals, pasta, and student lunch boxes.</p>
+            <strong>Open now | 4.8 rating</strong>
+          </div>
+        </article>
+        <article class="restaurant-card">
+          <span class="restaurant-logo red">GS</span>
+          <div>
+            <h3>Grill Street</h3>
+            <p>Burgers, fries, wraps, and quick snacks.</p>
+            <strong>Open now | 4.7 rating</strong>
+          </div>
+        </article>
+        <article class="restaurant-card">
+          <span class="restaurant-logo blue">FC</span>
+          <div>
+            <h3>Fresh Corner</h3>
+            <p>Salads, healthy bowls, tea, and light meals.</p>
+            <strong>Closes 8 PM | 4.6 rating</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="deals-section" id="deals">
+      <div class="deal-panel">
+        <div>
+          <p class="eyebrow">Student deal</p>
+          <h2>Save 15% on lunch orders before 12 PM.</h2>
+          <p>Use code <strong>STUDENT15</strong> at checkout. Great for school, office, and group orders.</p>
+        </div>
+        <a class="primary-link" href="#menu">Browse Deals</a>
+      </div>
+    </section>
+
+    <section class="checkout-section" id="checkout">
+      <div class="section-heading">
+        <p class="eyebrow">Checkout preview</p>
+        <h2>Your order</h2>
+      </div>
+
+      <div class="checkout-grid">
+        <div class="cart-panel">
+          <div id="cartItems" class="cart-items">
+            <p class="empty-cart">Your cart is empty. Add a meal to begin.</p>
+          </div>
+
+          <div class="promo-row">
+            <input type="text" id="promoCode" placeholder="Promo code">
+            <button type="button" id="applyPromo">Apply</button>
+          </div>
+          <p class="promo-message" id="promoMessage">Try code STUDENT15 for a student discount.</p>
+
+          <div class="bill-row">
+            <span>Subtotal</span>
+            <strong id="subtotalText">Rs. 0</strong>
+          </div>
+          <div class="bill-row">
+            <span>Delivery fee</span>
+            <strong id="deliveryFee">Rs. 150</strong>
+          </div>
+          <div class="bill-row">
+            <span>Discount</span>
+            <strong id="discountText">-Rs. 0</strong>
+          </div>
+          <div class="cart-total">
+            <span>Total</span>
+            <strong id="cartTotal">Rs. 0</strong>
+          </div>
+        </div>
+
+        <form class="delivery-form">
+          <label>
+            Delivery address
+            <input type="text" id="deliveryAddress" placeholder="Example: Room 204, Main Building">
+          </label>
+          <label>
+            Delivery option
+            <select id="deliveryOption">
+              <option value="delivery">Delivery</option>
+              <option value="pickup">Pickup</option>
+              <option value="scheduled">Scheduled pickup</option>
+            </select>
+          </label>
+          <label>
+            Payment method
+            <select id="paymentMethod">
+              <option>Cash on delivery</option>
+              <option>Card payment</option>
+              <option>Online wallet</option>
+            </select>
+          </label>
+          <button type="button" id="placeOrder">Place Order</button>
+          <p id="orderMessage" class="order-message"></p>
+        </form>
+      </div>
+
+      <div class="tracking-panel" id="trackingPanel">
+        <div class="section-heading">
+          <p class="eyebrow">Live tracking preview</p>
+          <h2>Order status</h2>
+        </div>
+        <div class="tracking-steps">
+          <span class="active">Order placed</span>
+          <span id="trackPreparing">Preparing</span>
+          <span id="trackReady">Ready</span>
+          <span id="trackDelivered">Delivered</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="chatbot" id="support" aria-label="Customer support chatbot">
+    <button class="chat-toggle" type="button" id="chatToggle">Support</button>
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
+        <div>
+          <strong>TempBot</strong>
+          <span>Customer support</span>
+        </div>
+        <button type="button" id="closeChat" aria-label="Close chat">x</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="bot-message">Hi! I can help with delivery time, payment, refunds, promo codes, menu, and order tracking.</div>
+      </div>
+      <div class="quick-replies">
+        <button type="button" data-question="delivery">Delivery time</button>
+        <button type="button" data-question="payment">Payment</button>
+        <button type="button" data-question="refund">Refund</button>
+        <button type="button" data-question="promo">Promo code</button>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Type your question..." autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>TempEat online food ordering capstone prototype with chatbot support.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
